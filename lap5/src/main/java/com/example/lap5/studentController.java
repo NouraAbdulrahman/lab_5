@@ -14,15 +14,16 @@ public class studentController {
     public ArrayList<Student>get(){
         return students;
     }
-    @GetMapping("/add")
+    @POSTMapping("/add")
     public String addStudent(@RequestBody Student student){
         for (Student s : students) {
             if (s.getID().equals(student.getID())) {
-                students.add(student);
+                  return "Student added successfully";
+              
             }
         }
 
-        return "Student added successfully";
+        students.add(student);
     }
     @PutMapping("/update/{ID}")
     public String updateStudent(@PathVariable String ID, @RequestBody Student student) {
@@ -41,7 +42,7 @@ public class studentController {
         return "Student not found";
 
     }
-        @GetMapping("/delete/{ID}")
+        @DELETEtMapping("/delete/{ID}")
     public String deleteStudent(@PathVariable String ID){
         for (Student s:students){
             if (s.getID().equals(ID)){
